@@ -1,0 +1,17 @@
+.idea/
+.DS_Store
+
+*.pyc
+.env
+*.log
+*.json
+!/tests/**/*.json
+
+# Setup/Build
+build/
+dist/
+*.egg-info/
+*.egg
+.tox/
+.coverage
+.cache
