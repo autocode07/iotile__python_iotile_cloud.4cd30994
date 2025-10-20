@@ -386,14 +386,11 @@ class MockIOTileCloud(object):
 
     def list_properties(self, request):
         """List properties."""
-
-        # No listing of events if there is no filter
-        results = []
-
-        if 'target' in request.args:
-            target_str = request.args['target']
-            results = [x for x in self.properties.values() if x['target'] == target_str]
-
+    
+        self.verify_token(request)
+    
+        results = [x for x in self.properties.values()]
+    
         return self._paginate(results, request, 100)
 
     def get_raw_event(self, request, event_id):
