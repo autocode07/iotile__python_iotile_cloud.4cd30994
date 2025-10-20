@@ -343,12 +343,12 @@ class MockIOTileCloud(object):
 
     def list_fleets(self, request):
         """List and possibly filter fleets."""
-
+    
+        self.verify_token(request)
+    
         results = []
-
-        if 'device' in request.args:
-            slug = request.args['device']
-            results = [self.fleets[key] for key, value in self.fleet_members.items() if slug in value]
+        if 'org' in request.args:
+            results = [x for x in self.fleets.values() if x['org'] == request.args['org']]
         else:
             results = [x for x in self.fleets.values()]
 
