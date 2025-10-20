@@ -155,18 +155,14 @@ class IOTileStreamerSlug(IOTileCloudSlug):
         elif isinstance(device, IOTileDeviceSlug):
             device_id = device.get_id()
         elif isinstance(device, str):
-            device_id = IOTileDeviceSlug(device).get_id()
+            pass
         else:
             raise ValueError("Unknown device specifier, must be string, int or IOTileDeviceSlug")
 
         index = int(index)
-
-        device_gid48 = int2did(device_id)
         index_gid = int16gid(index)
-        device_gid = fix_gid(device_gid48, 4)
 
         self._slug = gid_join(['t', device_gid, index_gid])
-        self._device = gid_join(['d', device_gid])
         self._index = index_gid
 
     def get_device(self):
