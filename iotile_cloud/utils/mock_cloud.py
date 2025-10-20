@@ -768,7 +768,7 @@ class MockIOTileCloud(object):
         Returns:
             str: The device slug that was created.
         """
-    
+
         if project_id not in self.projects:
             raise ValueError("Unknown project id: %s" % project_id)
 
@@ -789,7 +789,7 @@ class MockIOTileCloud(object):
             "id": device_id,
             "slug": slug,
             "gid": slug[3:],
-            "label": "Unnamed device %d" % (len(self.devices) + 1,),
+            "label": "Unnamed device %d" % (1 + len(self.devices),),
             "active": True,
             "external_id": "",
             "sg": "water-meter-v1-1-0",
