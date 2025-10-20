@@ -55,7 +55,7 @@ class JSONErrorCode(Exception):
         self.data = data
 
 
-class MockIOTileCloud(object):
+class MockIOTileCloud():
     """A test instance of IOTile.cloud for continuous integration."""
 
     DEFAULT_ORG_NAME = 'Quick Test Org'
