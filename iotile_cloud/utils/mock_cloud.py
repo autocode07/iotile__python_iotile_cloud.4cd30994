@@ -898,23 +898,6 @@ class MockIOTileCloud(object):
         """
 
         device_entries = []
-        for dev in devices:
-            access = False
-            always_on = True
-            if isinstance(dev, tuple):
-                if len(dev) == 2:
-                    dev, access = dev
-                elif len(dev) == 3:
-                    dev, access, always_on = dev
-                else:
-                    raise ValueError("Invalid tuple for device that does not contain 2 or 3 items")
-
-            dev_slug_obj = gid.IOTileDeviceSlug(dev)
-            dev_slug = str(dev_slug_obj)
-            if dev_slug not in self.devices:
-                raise ValueError("Unknown device specified in fleet, slug: %s" % dev_slug)
-
-            device_entries.append((str(dev_slug), access, always_on))
 
         if fleet_slug is None:
             fleet_slug, _unused = self._find_unique_slug('g', set(self.fleets.keys()))
